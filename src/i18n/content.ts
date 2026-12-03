@@ -180,6 +180,12 @@ const zh: SiteContent = {
       summary: "为车贷拆解盈亏平衡利率并按客群定价，为房贷建模提前还款、负凸性与期权调整利差",
       tags: ["信用定价", "违约强度", "提前还款", "负凸性", "蒙特卡洛"],
     },
+    {
+      id: "task9",
+      title: "TCL科技 SOTP-DCF 估值",
+      summary: "把 TCL 拆成面板与光伏两部分，用 FCFF-DCF 为面板业务估值，可切换悲观、基准、乐观三种情景",
+      tags: ["DCF", "SOTP", "WACC", "情景分析", "敏感性分析"],
+    },
   ],
   disclaimer:
     "本站内容仅为个人研究与技术能力展示，不构成任何投资建议或证券推荐。文中出现的证券代码仅作为量化模型的演示样本。",
@@ -351,6 +357,13 @@ const en: SiteContent = {
       summary:
         "Decomposing the break-even rate of an auto loan and pricing it by segment, and modelling mortgage prepayment, negative convexity and the option-adjusted spread",
       tags: ["Credit Pricing", "Hazard Rate", "Prepayment", "Negative Convexity", "Monte Carlo"],
+    },
+    {
+      id: "task9",
+      title: "SOTP-DCF Valuation of TCL Technology",
+      summary:
+        "Splitting TCL into its display and solar businesses and valuing the display arm with an FCFF DCF, with switchable bear, base and bull scenarios",
+      tags: ["DCF", "SOTP", "WACC", "Scenario Analysis", "Sensitivity Analysis"],
     },
   ],
   disclaimer:

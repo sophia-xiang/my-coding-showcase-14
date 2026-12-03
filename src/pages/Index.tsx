@@ -22,6 +22,7 @@ const colorById: Record<string, string> = {
   task6: tagPalettes[2],
   task7: tagPalettes[1],
   task8: tagPalettes[1],
+  task9: tagPalettes[0],
 };
 
 const Index = () => {

@@ -643,6 +643,288 @@ export const detailStrings: Record<string, string> = {
   "最关键的敏感因素是借款人再融资的速度。房价下跌 20% 后 LTV 升到 100%，借款人无法再融资，利率下降 150bp 时价格反而多涨 2.20 点，WAL 从 4.3 年延长到 6.2 年。":
     "The key sensitivity is how fast borrowers refinance. After a 20% house-price fall, LTV rises to 100% and borrowers are locked out of refinancing, so at −150bp the price rises a further 2.20 points and the WAL extends from 4.3 to 6.2 years.",
 
+  // ── task9：TCL科技 SOTP-DCF 估值 ─────────────────────────────────
+  "TCL科技 SOTP-DCF 估值":
+    "SOTP-DCF Valuation of TCL Technology",
+  "用分部加总（SOTP）框架为 TCL科技估值：把合并报表拆成面板业务（“华星等”）和光伏（TCL中环），前者用 FCFF-DCF 估值，后者按市值计入；WACC 用面板可比公司的 Beta 交叉验证。点击下方按钮切换悲观、基准、乐观三种情景，图表和表格会同步更新。":
+    "A sum-of-the-parts (SOTP) valuation of TCL Technology. The consolidated accounts are split into the display business (“CSOT & other”) and solar (TCL Zhonghuan): the former is valued with an FCFF DCF, the latter at market value, and the WACC is cross-checked against display-peer betas. Use the buttons below to switch between the bear, base and bull scenarios — every chart and table updates with them.",
+  "悲观":
+    "Bear",
+  "乐观":
+    "Bull",
+  "悲观：面板价格回落，收入 2027 年零增长、此后每年增长 1%；EBITDA 率降到 16.5%–17%，长期 Capex 率升到 14%，永续增长率 1%。":
+    "Bear: panel prices fall back; revenue is flat in 2027 and grows 1% a year after that. EBITDA margin drops to 16.5%–17%, long-run capex rises to 14% of revenue, and terminal growth is 1%.",
+  "基准：中尺寸、车载与印刷 OLED 放量，收入增速从 4% 逐年收敛到 2.5%；EBITDA 率 19.5%–20.5%，长期回落到 19% 的跨周期中枢；永续增长率 1.5%。":
+    "Base: mid-size, automotive and printed-OLED volumes ramp up, and revenue growth eases from 4% to 2.5%. EBITDA margin stays at 19.5%–20.5%, settling at a through-cycle 19% in the long run; terminal growth is 1.5%.",
+  "乐观：高端产品占比持续提升，收入增速从 7% 收敛到 3%；EBITDA 率维持在 21.5%–22%，长期 21%，Capex 率降到 10%–12%；永续增长率 2%。":
+    "Bull: the premium product mix keeps improving, and revenue growth eases from 7% to 3%. EBITDA margin holds at 21.5%–22% (21% in the long run), capex falls to 10%–12% of revenue, and terminal growth is 2%.",
+  "彩虹股份":
+    "IRICO",
+  "京东方A":
+    "BOE",
+  "深天马A":
+    "Tianma",
+  "维信诺":
+    "Visionox",
+  "TCL科技":
+    "TCL Tech",
+  "无风险利率 Rf":
+    "Risk-free rate Rf",
+  "10 年期国债即期收益率，2026-12-01":
+    "10-year CGB spot yield, 2026-12-01",
+  "股权风险溢价 ERP":
+    "Equity risk premium ERP",
+  "A 股常用区间 5.5%–7%":
+    "Common A-share range of 5.5%–7%",
+  "参考华星等有息负债规模":
+    "Based on CSOT & other's interest-bearing debt",
+  "再杠杆 Beta βL":
+    "Relevered beta βL",
+  "股权成本 Ke":
+    "Cost of equity Ke",
+  "60% × Ke + 40% × 税后 Kd":
+    "60% × Ke + 40% × after-tax Kd",
+  "每股内在价值":
+    "Intrinsic value per share",
+  "元／股，估值时点 2026-12-31":
+    "CNY per share, valued at 2026-12-31",
+  "相对现价":
+    "vs. current price",
+  "现价 4.81 元（2026-12-01）":
+    "Price CNY 4.81 (2026-12-01)",
+  "华星等 企业价值":
+    "CSOT & other enterprise value",
+  "亿元，FCFF-DCF":
+    "CNY 100m, FCFF DCF",
+  "隐含 EV / 2027E EBITDA":
+    "Implied EV / 2027E EBITDA",
+  "终值占 EV {tv}":
+    "Terminal value is {tv} of EV",
+  "终值":
+    "Terminal",
+  "华星等 EV":
+    "CSOT & other EV",
+  "净负债":
+    "Net debt",
+  "少数股东":
+    "Minorities",
+  "长期股权投资":
+    "Equity investments",
+  "TCL中环 29.91%":
+    "Zhonghuan 29.91%",
+  "中环领先 9.19%":
+    "Zhonghuan Advanced 9.19%",
+  "归母股权价值":
+    "Equity to parent",
+  "华星等 企业价值 EV":
+    "CSOT & other EV",
+  "减：净负债":
+    "Less: net debt",
+  "2026-09-30 有息负债 − 现金 − 交易性金融资产":
+    "Interest-bearing debt − cash − trading assets, 2026-09-30",
+  "减：少数股东价值":
+    "Less: minority interests",
+  "按少数股东利润分成比例 11.7%":
+    "At the minorities' 11.7% share of profit",
+  "加：长期股权投资":
+    "Add: equity investments",
+  "按账面值":
+    "At book value",
+  "加：TCL中环 29.91% 市值":
+    "Add: 29.91% of TCL Zhonghuan at market",
+  "002129 收盘 7.86 元":
+    "002129 closed at CNY 7.86",
+  "加：中环领先 9.19%":
+    "Add: 9.19% of Zhonghuan Advanced",
+  "2026-05 交易对价隐含":
+    "Implied by the May 2026 transaction",
+  "TCL科技 归母股权价值":
+    "TCL Technology equity to parent",
+  "÷ 219.46 亿股":
+    "÷ 21.946bn shares",
+  "营业收入":
+    "Revenue",
+  "加：D&A":
+    "Add: D&A",
+  "减：Capex":
+    "Less: capex",
+  "减：NWC 增加":
+    "Less: increase in NWC",
+  "三种情景的每股价值":
+    "Value per Share in the Three Scenarios",
+  "每股价值":
+    "Value per share",
+  "现价":
+    "Price",
+  "点击柱子也可以切换情景；深色为当前情景。":
+    "You can also click a bar to switch scenarios; the dark bar is the current one.",
+  "只有悲观情景低于现价。三种情景差别很大，是因为面板企业 EBITDA 率高、EBIT 率低：长期 EBITDA 率和 Capex 率之差只有 3–9 个百分点，利润率变动 2 个百分点，终值现金流就会变动 30% 以上。":
+    "Only the bear case is below the current price. The scenarios are far apart because a panel maker has a high EBITDA margin but a thin EBIT margin: long-run EBITDA margin exceeds capex by only 3–9 percentage points, so a 2-point change in margin moves terminal cash flow by more than 30%.",
+  "按现价倒推，在基准经营假设下市场隐含的 WACC 为 7.9%–8.2%（g 取 1.0%–1.5%）；若维持 6.19% 的 WACC，现价对应的长期 EBITDA 率约为 16.8%，接近 2023 年周期底部的盈利能力。":
+    "Solving backwards from the price, the base operating case implies a market WACC of 7.9%–8.2% (for g of 1.0%–1.5%). Holding WACC at 6.19% instead, the price implies a long-run EBITDA margin of about 16.8% — close to the 2023 trough.",
+  "估值结构：分部加总（SOTP）":
+    "Valuation Structure: Sum of the Parts (SOTP)",
+  "从华星等 EV 到 TCL 归母股权价值（亿元）":
+    "From CSOT & other EV to TCL equity to parent (CNY 100m)",
+  "金额（亿元）":
+    "Amount (CNY 100m)",
+  "合计":
+    "Total",
+  "加项":
+    "Addition",
+  "减项":
+    "Deduction",
+  "估值桥":
+    "Valuation bridge",
+  "亿元":
+    "CNY 100m",
+  "每股内在价值（元）":
+    "Intrinsic value per share (CNY)",
+  "TCL科技的合并报表同时包含面板（TCL华星）和光伏硅片（TCL中环），两者的周期、资本开支和估值逻辑差别很大，所以分开估值。“华星等”等于 TCL 合并减去中环合并，用 FCFF-DCF 估值；中环 29.91% 的股权按市值计入，中环领先 9.19% 的直接持股按 2026 年 5 月的交易对价计入，长期股权投资按账面值计入，再扣除净负债和少数股东价值。":
+    "TCL Technology's consolidated accounts combine display panels (TCL CSOT) and solar wafers (TCL Zhonghuan), whose cycles, capex and valuation logic differ sharply, so they are valued separately. “CSOT & other” is TCL consolidated minus Zhonghuan consolidated and is valued with an FCFF DCF. The 29.91% stake in Zhonghuan is taken at market value, the direct 9.19% stake in Zhonghuan Advanced at the May 2026 transaction price, and equity investments at book value; net debt and minority interests are then deducted.",
+  "净负债、长期股权投资和两项持股在三种情景下相同，情景只改变华星等的 EV，以及按比例扣除的少数股东价值。":
+    "Net debt, equity investments and the two stakes are the same in every scenario; a scenario changes only the EV of CSOT & other and the proportional minority deduction.",
+  "华星等：经营回顾与预测":
+    "CSOT & Other: Operating History and Forecast",
+  "营业收入（亿元）":
+    "Revenue (CNY 100m)",
+  "同比增速":
+    "YoY growth",
+  "实际":
+    "Actual",
+  "预测（2026E 为基期估计，三种情景相同）":
+    "Forecast (2026E is the base-year estimate, shared by all scenarios)",
+  "利润率":
+    "Margins",
+  "EBITDA 率":
+    "EBITDA margin",
+  "EBIT 率":
+    "EBIT margin",
+  "折旧与资本开支强度":
+    "D&A and capex intensity",
+  "D&A / 收入":
+    "D&A / revenue",
+  "Capex / 收入":
+    "Capex / revenue",
+  "关键假设":
+    "Key assumptions",
+  "收入增速":
+    "Revenue growth",
+  "2024、2025 年收入分别增长 18.4% 和 13.6%，来自 t9 产线爬坡和并表 LGD 广州产线；9M26 同比只增长 0.7%，产能扩张基本结束。2025 年 Capex 偏低，是因为收购 LGD 广州产线的 63.7 亿元计入了“取得子公司”，不在 Capex 中。":
+    "Revenue grew 18.4% in 2024 and 13.6% in 2025, driven by the t9 line ramp and the consolidation of LGD's Guangzhou fab; 9M26 grew only 0.7% year on year as capacity expansion largely ended. 2025 capex looks low because the CNY 6.37bn paid for the Guangzhou fab was booked as an acquisition of a subsidiary, not as capex.",
+  "面板 EBITDA 率高、EBIT 率低，差额主要是折旧。2018–2021 年投产的 LCD 产线陆续折旧完毕，三种情景都假设 D&A／收入从 15% 降到 12%，这部分“折旧红利”推高了预测期的 EBIT 率。终值年按稳态处理，D&A 等于 Capex。营运资本取收入的 6%，所得税率 15%。":
+    "Panels carry a high EBITDA margin but a thin EBIT margin, the gap being mostly depreciation. LCD lines commissioned in 2018–2021 are becoming fully depreciated, so all three scenarios take D&A from 15% to 12% of revenue, and this “depreciation dividend” lifts the forecast EBIT margin. The terminal year is treated as steady state, with D&A equal to capex. Working capital is 6% of revenue and the tax rate is 15%.",
+  "自由现金流与企业价值":
+    "Free Cash Flow and Enterprise Value",
+  "显性期 FCFF 与现值（亿元）":
+    "Forecast FCFF and its present value (CNY 100m)",
+  "FCFF 现值":
+    "PV of FCFF",
+  "企业价值构成（亿元）":
+    "EV composition (CNY 100m)",
+  "显性期 FCFF 现值":
+    "PV of forecast FCFF",
+  "终值现值":
+    "PV of terminal value",
+  "企业价值 EV":
+    "Enterprise value",
+  "终值占 EV":
+    "Terminal share of EV",
+  "WACC / 永续增长率 g":
+    "WACC / terminal growth g",
+  "显性期":
+    "Forecast period",
+  "FCFF（亿元）":
+    "FCFF (CNY 100m)",
+  "终值年":
+    "Terminal yr",
+  "终值用 Gordon 增长模型在 2031 年末计算，年中折现，估值时点 2026-12-31。终值年 Capex 升到与 D&A 相等，“折旧红利”不计入永续期，所以终值年 FCFF 低于 2031E，这是一个偏保守的设定。":
+    "Terminal value uses the Gordon growth model at end-2031, with mid-year discounting and a valuation date of 2026-12-31. In the terminal year capex rises to equal D&A, so the depreciation dividend is not carried into perpetuity and terminal FCFF falls below 2031E — a deliberately conservative choice.",
+  "每股价值敏感性：WACC × 永续增长率 g（元）":
+    "Value per Share Sensitivity: WACC × Terminal Growth g (CNY)",
+  "蓝色表示高于现价 4.81 元，橙色表示低于现价，颜色越深离现价越远；加粗列为当前情景的永续增长率。基准 WACC 6.19% 位于 6.0% 和 6.5% 两行之间。":
+    "Blue cells are above the CNY 4.81 price and orange cells below it; the deeper the colour, the further from the price. The bold column is the current scenario's terminal growth rate. The base WACC of 6.19% sits between the 6.0% and 6.5% rows.",
+  "WACC 是最敏感的变量：在基准情景下，WACC 每变动 0.5 个百分点，每股价值在 6.35–7.97 元之间变动；g 变动 0.5 个百分点，每股价值变动约 0.6–0.7 元。":
+    "WACC is the most sensitive input: in the base case, a 0.5-point move in WACC takes value per share between CNY 6.35 and 7.97, while a 0.5-point move in g shifts it by about CNY 0.6–0.7.",
+  "折现率 WACC 与可比公司 Beta":
+    "Discount Rate (WACC) and Peer Betas",
+  "参数":
+    "Parameter",
+  "取值":
+    "Value",
+  "依据":
+    "Basis",
+  "去杠杆 Beta βu（104 周周收益率对沪深 300）":
+    "Unlevered beta βu (104 weekly returns vs. CSI 300)",
+  "可比中位数":
+    "Peer median",
+  "TCL科技自身的去杠杆 Beta 只有 0.53，比面板同行的中位数 0.76 低约三成，可能是因为它是沪深 300 权重股，且合并报表中含有光伏业务。用 TCL 自身 Beta 再加 2% 的特有风险溢价，WACC 为 6.10%，与可比公司口径的 6.19% 基本一致。各公司回归的 R² 只有 0.16–0.39，所以取中位数而不是某一家。":
+    "TCL Technology's own unlevered beta is only 0.53, about 30% below the display-peer median of 0.76 — likely because it is a heavyweight in the CSI 300 and its consolidated accounts include solar. Using TCL's own beta plus a 2% company-specific premium gives a WACC of 6.10%, in line with 6.19% on the peer basis. The regressions have R² of only 0.16–0.39, so the median is used rather than any single company.",
+  "说明":
+    "Notes",
+  "估值基于 2026-12-01 的公开数据，是建模练习的展示，不构成投资建议。少数股东比例、中环领先股份收购是否交割等参数需在 2026 年报发布后更新。":
+    "The valuation uses public data as of 2026-12-01 and is a modelling demonstration, not investment advice. Inputs such as the minority share and whether the Zhonghuan Advanced stake purchase has closed should be updated after the 2026 annual report.",
+  "元":
+    "",
+  "公司特有风险溢价（周期/资本开支）":
+    "Company-specific premium (cycle / capex)",
+  "已用可比公司 Beta 反映面板周期风险，再加溢价会重复计算；若改用 TCL 自身 Beta，建议设为 2%":
+    "Peer betas already capture panel-cycle risk, so adding a premium would double-count it; if TCL's own beta is used instead, set this to 2%",
+  "TCL科技 原始 Beta":
+    "TCL Technology raw beta",
+  "104 周周收益率对沪深 300 回归":
+    "Regression of 104 weekly returns on the CSI 300",
+  "调整 Beta（Blume）":
+    "Adjusted beta (Blume)",
+  "0.67 × 原始 Beta + 0.33":
+    "0.67 × raw beta + 0.33",
+  "合并有息负债 D（亿元，9M26）":
+    "Consolidated interest-bearing debt D (CNY 100m, 9M26)",
+  "TCL科技 总市值（亿元）":
+    "TCL Technology market cap (CNY 100m)",
+  "2026-12-01 收盘":
+    "Close on 2026-12-01",
+  "少数股东权益账面（亿元，近似其市值）":
+    "Minority interests at book (CNY 100m, proxy for market value)",
+  "合并有息负债对应全体股东，所以 E 加回少数股东":
+    "Consolidated debt supports all shareholders, so minorities are added back to E",
+  "合并 D / E":
+    "Consolidated D / E",
+  "D ÷（总市值 + 少数股东权益）":
+    "D ÷ (market cap + minority interests)",
+  "税率":
+    "Tax rate",
+  "华星主要经营主体为高新技术企业":
+    "CSOT's main operating entities qualify as high-tech enterprises",
+  "去杠杆 Beta βu（选用）":
+    "Unlevered beta βu (selected)",
+  "选用面板可比公司中位数；TCL 自身按上面三行去杠杆约为 0.53，未选用":
+    "The display-peer median is used; TCL's own beta, unlevered from the three rows above, is about 0.53 and is not used",
+  "目标 D / (D+E)":
+    "Target D / (D+E)",
+  "目标 D / E":
+    "Target D / E",
+  "Rf + βL × ERP + 特有风险溢价":
+    "Rf + βL × ERP + company-specific premium",
+  "2025 利息费用（亿元）":
+    "2025 interest expense (CNY 100m)",
+  "财务费用中的利息费用":
+    "Interest expense within finance costs",
+  "2024/2025 平均有息负债（亿元）":
+    "Average interest-bearing debt, 2024/2025 (CNY 100m)",
+  "2024、2025 年末有息负债的平均值":
+    "Average of year-end 2024 and 2025 interest-bearing debt",
+  "税前债务成本 Kd":
+    "Pre-tax cost of debt Kd",
+  "利息费用 ÷ 平均有息负债":
+    "Interest expense ÷ average interest-bearing debt",
+  "税后债务成本":
+    "After-tax cost of debt",
+  "税前 Kd × (1 − 15%)":
+    "Pre-tax Kd × (1 − 15%)",
+  "假设":
+    "Assumption",
+
   // ── 通用 UI ─────────────────────────────────────────────────────
   "返回首页": "Back to home",
   "项目未找到": "Project not found",

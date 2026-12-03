@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useCallback, useState } from "react";
+import { useLayoutEffect, useRef, useCallback, useState, lazy, Suspense } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
@@ -6,6 +6,9 @@ import Task5Strategy from "./Task5Strategy";
 import Task7LightGBM from "./Task7LightGBM";
 import Task8LoanPricing from "./Task8LoanPricing";
 import { useLang } from "@/i18n/LanguageContext";
+
+// task9 依赖 recharts，按需加载，避免增大首页包体
+const Task9TclDcf = lazy(() => import("./Task9TclDcf"));
 
 type ProjectConfig = {
   title: string;
@@ -67,6 +70,13 @@ const projectData: Record<string, ProjectConfig> = {
     order: 6,
     description: [
       "FINA 6492 的两份课程练习，贷款参数由课程给定。第一部分为 60 个月车贷做风险定价，把违约、回收和服务成本拆进现金流，求出盈亏平衡利率并按客群分层定价；第二部分为 30 年期房贷建立提前还款模型，计算 WAL、有效久期和凸性，并用蒙特卡洛估计提前还款期权的成本。",
+    ],
+  },
+  task9: {
+    title: "TCL科技 SOTP-DCF 估值",
+    order: 7,
+    description: [
+      "用分部加总（SOTP）框架为 TCL科技估值：把合并报表拆成面板业务（“华星等”）和光伏（TCL中环），前者用 FCFF-DCF 估值，后者按市值计入；WACC 用面板可比公司的 Beta 交叉验证。点击下方按钮切换悲观、基准、乐观三种情景，图表和表格会同步更新。",
     ],
   },
 };
@@ -1561,6 +1571,19 @@ const ProjectDetail = () => {
         title={tr(project.title)}
         description={tr(project.description[0])}
       />
+    );
+  }
+
+  // task9：TCL科技 SOTP-DCF 估值（三情景可切换）
+  if (id === "task9") {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-background" />}>
+        <Task9TclDcf
+          order={project.order}
+          title={tr(project.title)}
+          description={tr(project.description[0])}
+        />
+      </Suspense>
     );
   }
 
